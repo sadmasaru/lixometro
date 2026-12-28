@@ -484,7 +484,7 @@ async function chamar(op) {
       continue;
     }
     if (j.erro) throw new Error(j.erro);
-    window.scriptVelho = !(j.v >= 4);
+    window.scriptVelho = !(j.v >= 3);
     return j.dados;
   }
 }
@@ -889,7 +889,7 @@ function falha() {
 let pendentes = 0;
 let fila = Promise.resolve();
 
-const AVISO_VELHO = 'O Apps Script publicado está desatualizado (versão incompatível). Publique a versão 4 do Codigo.gs.';
+const AVISO_VELHO = 'O Apps Script publicado está desatualizado. Publique uma nova versão do Codigo.gs.';
 function lerPendentes() {
   try { return JSON.parse(localStorage.getItem('diario_pendentes')) || []; } catch (e) { return []; }
 }
